@@ -1,0 +1,33 @@
+
+[project]
+name = "dbms"
+version = "0.1.0"
+description = "Digital Banking Management System"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy",
+    "psycopg[binary]",
+    "pydantic",
+    "pydantic-settings",
+    "alembic",
+    "python-dotenv",
+    "email-validator",
+    "passlib[bcrypt]",
+    "python-jose[cryptography]",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "httpx",
+    "ruff>=0.17.7",
+]
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
