@@ -2,10 +2,12 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
-DATABASE_URL = "postgresql+psycopg://Youcode_Anouar:Admin123@localhost:5432/dbms"
+from dbms.core.config import settings
 
 engine = create_engine(
-    DATABASE_URL,
+    settings.database_url.get_secret_value(),
+    connect_args={"connect_timeout": 5},
+    pool_timeout=5,
     pool_pre_ping=True,
     pool_size=5,
     max_overflow=10,

@@ -1,13 +1,16 @@
 from dbms.users.models import User
-from dbms.users.schemas import UserResponse, UserCreate
+from dbms.users.schemas import UserResponse, UserCreate, UserUpdate
 from dbms.users.models import UserStatus
 
 def to_user(dto: UserCreate)-> User:
-    return User(
-        **dto.model_dump(),
-    )
+    return User(**dto.model_dump())
 
+def UpdateUser(user: User, dto: UserUpdate):
+    up_data = dto.model_dump(exclude_unset=True)
+    for field, value in up_data.items():
+        if value is not None:
+            setattr(user, field, value)
+    return user
 
-
-# def to_user_read(user: User) -> UserRead:
+# def to_user_read(user: User) -> UserResponse:
 #     return UserRead.model_validate(user)
