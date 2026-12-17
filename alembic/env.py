@@ -4,7 +4,13 @@ from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 import sys
 from pathlib import Path
+from src.dbms.core.database import Base
 
+from dbms.core.database import Base
+
+import dbms.users.models
+
+target_metadata = Base.metadata
 ROOT_DIR = Path(__file__).resolve().parents[1]
 SRC_DIR = ROOT_DIR / "src"
 
@@ -32,8 +38,7 @@ target_metadata = Base.metadata
 # can be acquired:
 # my_important_option = config.get_main_option("my_important_option")
 # ... etc.
-
-
+print("Tables détectées :", list(Base.metadata.tables.keys()))
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode.
 

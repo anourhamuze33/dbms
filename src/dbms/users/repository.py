@@ -14,7 +14,7 @@ class UserRepository():
         user_by_email = self.db.scalar(select(User).where(User.email == email))
         return user_by_email
     
-    def aff_list(self):
+    def all_list(self):
         users = list(self.db.scalars(select(User).all()))
         return users
 
@@ -23,6 +23,13 @@ class UserRepository():
         self.db.flush()
         return user
 
+    def update(self, user: User)->User:
+        self.db.flush()
+        self.db.refresh(user)
+        return user
+    def delete(self, user:User):
+        self.db.delete(user)
+        self.db.flush()
 
 
     

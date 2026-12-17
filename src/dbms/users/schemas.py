@@ -1,0 +1,25 @@
+from pydantic import BaseModel, EmailStr, ConfigDict, Field 
+from dbms.roles.models import RoleName
+from dbms.users.models import UserStatus
+
+class UserCreate(BaseModel):
+    nom: str = Field(min_length=2, max_length=100)
+    prenom: str = Field(min_length=2, max_length=100)
+    email:EmailStr
+    password: str = Field(min_length=8)
+    statut: UserStatus
+    role: RoleName
+
+class UserUpdate(BaseModel):
+    nom: str | None = Field(default=None, min_length=2, max_length=100)
+    prenom: str | None = Field(default=None, min_length=2, max_length=100)
+    email: EmailStr | None = None
+
+class UserResponse(BaseModel):
+    id: int
+    nom: str
+    prenom: str
+    email: EmailStr
+    statut: UserStatus
+    id_role: int
+    model_config = ConfigDict(from_attributes=True)
