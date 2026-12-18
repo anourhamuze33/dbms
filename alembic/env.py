@@ -4,18 +4,24 @@ from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 import sys
 from pathlib import Path
-from src.dbms.core.database import Base
-
 from dbms.core.database import Base
 
+# Import all models
+import dbms.roles.models
 import dbms.users.models
+import dbms.comptes.models
+import dbms.affectation.models
+import dbms.transactions.models
+import dbms.depot.models
+import dbms.retrait.models
+import dbms.virement.models
+import dbms.audit.models
 
 target_metadata = Base.metadata
 ROOT_DIR = Path(__file__).resolve().parents[1]
 SRC_DIR = ROOT_DIR / "src"
 
 sys.path.insert(0, str(SRC_DIR))
-from dbms.core.database import Base
 
 
 from alembic import context

@@ -25,4 +25,4 @@ class Compte(Base):
     statut: Mapped[AccountStatus] = mapped_column(Enum(AccountStatus), default=AccountStatus.ACTIF)
     dateouverture: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
     iduser: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, unique=True)
-    owner: Mapped[User] = relationship()
+    owner: Mapped[User] = relationship("User")

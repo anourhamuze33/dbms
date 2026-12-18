@@ -1,6 +1,7 @@
 from pydantic import BaseModel, EmailStr, ConfigDict, Field 
 from dbms.roles.models import RoleName
 from dbms.users.models import UserStatus
+from dbms.roles.schemas import RoleResponse
 
 class UserCreate(BaseModel):
     nom: str = Field(min_length=2, max_length=100)
@@ -19,7 +20,7 @@ class UserResponse(BaseModel):
     prenom: str
     email: EmailStr
     statut: UserStatus
-    id_role: int
+    role: RoleResponse
     model_config = ConfigDict(from_attributes=True)
 
 class MessageResponse(BaseModel):
