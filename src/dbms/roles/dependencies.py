@@ -1,15 +1,10 @@
-from dbms.core.database import Base
-from sqlalchemy.orm import Mapped, mapped_column, Relationship
-from sqlalchemy import String, ForeignKey, DateTime
-from datetime import datetime, timezone
+from sqlalchemy.orm import Session
+from fastapi import Depends
+from dbms.core.database import get_db
+from dbms.roles.repository import RoleRepository
+from dbms.roles.service import RoleService
+from dbms.roles.service_impl import RoleServiceImpl
 
-
-
-
-
-class Affectation(Base):
-    __tablename__ = "Affectations"
-    id: Mapped[int] = mapped_column(primary_key=True)
-    idclient: Mapped[str] = mapped_column(ForeignKey("users.id"), nullable=False, unique=True)
-    idgestionnaire: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
-    date_affectation: Mapped[DateTime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+def get_role_service(db: Session = Depends(get_db)):
+    repository = RoleRepository(db)
+    return RoleServiceImpl(db, repository)

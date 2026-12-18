@@ -7,8 +7,6 @@ class UserCreate(BaseModel):
     prenom: str = Field(min_length=2, max_length=100)
     email:EmailStr
     password: str = Field(min_length=8)
-    statut: UserStatus
-    role: RoleName
 
 class UserUpdate(BaseModel):
     nom: str | None = Field(default=None, min_length=2, max_length=100)
@@ -23,3 +21,6 @@ class UserResponse(BaseModel):
     statut: UserStatus
     id_role: int
     model_config = ConfigDict(from_attributes=True)
+
+class MessageResponse(BaseModel):
+    message: str

@@ -71,11 +71,13 @@ src/dbms/transactions/service.py
 src/dbms/users/__init__.py
 src/dbms/users/dependencies.py
 src/dbms/users/exceptions.py
+src/dbms/users/mapper.py
 src/dbms/users/models.py
 src/dbms/users/repository.py
 src/dbms/users/routers.py
 src/dbms/users/schemas.py
 src/dbms/users/service.py
+src/dbms/users/service_impl.py
 src/dbms/virement/__init__.py
 src/dbms/virement/dependencies.py
 src/dbms/virement/exceptions.py

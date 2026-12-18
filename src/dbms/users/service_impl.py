@@ -5,6 +5,7 @@ from dbms.users.repository import UserRepository
 from dbms.users.service import UserService
 from dbms.users.mapper import to_user, UpdateUser
 from dbms.users.exceptions import EmailAlreadyExistsError, UserNotFound, UserBlocked
+from dbms.core.hashing import get_password_hash
 
 class UserServiceImpl(UserService):
 
@@ -17,8 +18,9 @@ class UserServiceImpl(UserService):
         user_exist = self.repository.by_email(data.email)
         if user_exist:
             raise EmailAlreadyExistsError("email exists")
-            
-        user = to_user(data)
+        
+        hashed_password = get_password_hash(data.password)
+        user = to_user(data, hashed_password)
 
         try:
             self.repository.add(user)
@@ -30,27 +32,25 @@ class UserServiceImpl(UserService):
             self.db.rollback()
             raise
 
-        # return to_user_response(user)
-
-
-    def get(self, user_id:int)->User:
+    def get(self, user_id: int)->User:
         user = self.repository.get(user_id)
         
         if not user:
             raise UserNotFound("Utilisateur introuvable.")
         
-        # return user
+        return user
 
     def listAll(self):
         users = self.repository.all_list()
-
-        # return users
+        return users
 
     def deleteUser(self, user_id: int):
         try:
             user = self.repository.get(user_id)
             self.repository.delete(user)
             self.db.commit()
+            return {"message": "User deleted successfully"}
+        
         except Exception:
             self.db.rollback()
             raise

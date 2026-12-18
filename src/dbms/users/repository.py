@@ -15,10 +15,10 @@ class UserRepository():
         return user_by_email
     
     def all_list(self):
-        users = list(self.db.scalars(select(User).all()))
+        users = list(self.db.scalars(select(User)).all())
         return users
 
-    def add(self, user):
+    def add(self, user: User):
         self.db.add(user)
         self.db.flush()
         return user

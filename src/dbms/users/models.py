@@ -16,7 +16,8 @@ class User(Base):
     nom: Mapped[str] = mapped_column(String(100), nullable=False)
     prenom: Mapped[str] = mapped_column(String(100), nullable=False)
     email: Mapped[str] = mapped_column(String(255), nullable=False, index=True, unique=True)
+    hashed_password: Mapped[str] = mapped_column(String(300), nullable=False)
     statut: Mapped[UserStatus] = mapped_column(Enum(UserStatus), default=UserStatus.ACTIF)
-    id_role: Mapped[int] = mapped_column(ForeignKey("roles.id"), nullable=False)
-    role: Mapped[Role] = relationship()
+    id_role: Mapped[int] = mapped_column(ForeignKey("roles.id"), nullable=False, default=1)
+    role: Mapped[Role] = relationship("Role")
 

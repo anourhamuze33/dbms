@@ -6,7 +6,7 @@ description = "Digital Banking Management System"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi",
+    "fastapi[standard]",
     "uvicorn[standard]",
     "sqlalchemy",
     "psycopg[binary]",
@@ -31,3 +31,5 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+[tool.fastapi]
+entrypoint = "src.dbms.main:app"
